@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bloom Hands · 立体花园</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="photo-garden" aria-hidden="true"></div>
+      <header class="top">
+        <div class="brand"><b>✳</b>BLOOM HANDS</div>
+        <div class="live"><i></i>LIVE GARDEN</div>
+      </header>
+      <section class="hero">
+        <div class="copy">
+          <small>CAMERA-LED BOTANICAL PLAYGROUND</small>
+          <h1>让你的手，<em>照料一方花园。</em></h1>
+          <p>在小屋前的草地，种下属于你的四季。</p>
+          <button id="start">◉ 开启摄像头</button>
+        </div>
+        <div class="stage">
+          <svg
+            class="scenery"
+            viewBox="0 0 1000 800"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="path" x2="0" y2="1">
+                <stop stop-color="#a99d80" />
+                <stop offset="1" stop-color="#6f7660" />
+              </linearGradient>
+              <filter id="soft"><feGaussianBlur stdDeviation="5" /></filter>
+            </defs>
+            <g fill="none" stroke="#9eaf9970" stroke-width="7">
+              <path d="M120 530V240Q500 -40 880 240V530M240 520V170M760 520V170M120 240H880" />
+              <path d="M120 240Q500 80 880 240" />
+            </g>
+            <g fill="#213c2d" filter="url(#soft)">
+              <ellipse cx="65" cy="440" rx="170" ry="145" />
+              <ellipse cx="970" cy="430" rx="185" ry="165" />
+              <ellipse cx="230" cy="500" rx="150" ry="75" />
+              <ellipse cx="750" cy="505" rx="180" ry="80" />
+            </g>
+            <path d="M480 500L530 500 750 800 220 800Z" fill="url(#path)" />
+            <path
+              d="M0 580Q250 470 450 570L320 800H0ZM1000 570Q800 480 560 565L700 800H1000Z"
+              fill="#365638"
+            />
+            <g stroke="#bac4a0" fill="#c8d1b3">
+              <path d="M140 573H360V587H140ZM160 587V614M338 587V614" stroke-width="7" />
+              <path d="M725 550H884V562H725ZM740 562V587M869 562V587" stroke-width="6" />
+            </g>
+            <g fill="#ffdfa0">
+              <circle cx="110" cy="535" r="7" />
+              <circle cx="901" cy="540" r="7" />
+            </g>
+            <g stroke="#22372b" stroke-width="4"><path d="M110 542V604M901 547V610" /></g>
+            <g fill="#7e9e65" opacity=".45">
+              <circle cx="80" cy="650" r="40" />
+              <circle cx="930" cy="680" r="70" />
+              <circle cx="190" cy="730" r="55" />
+            </g>
+          </svg>
+          <div class="hand-cursor" id="cursor"></div>
+          <div class="tools">
+            <button id="beeBtn">召唤蜜蜂</button><button id="nightBtn">昼夜</button
+            ><button id="pauseBtn">静赏</button><button id="waterBtn">💧 洒水</button>
+          </div>
+          <div class="moon"></div>
+          <div class="stars"></div>
+          <div class="garden-floor"></div>
+          <div class="flowers" id="flowers"></div>
+          <div class="species-bar" id="speciesBar" aria-label="选择花种"></div>
+          <div class="readout">
+            <small>CURRENT GESTURE</small><strong id="gestureName">等待你的手势…</strong>
+          </div>
+          <video id="video" autoplay playsinline muted></video><canvas id="hand"></canvas>
+        </div>
+      </section>
+      <aside class="guide">
+        <h3>小屋花园 · 10 种互动</h3>
+        <div class="item" data-gesture="open">
+          <b>①</b>
+          <div><strong>单手食指指向土地</strong><small>保持 0.8 秒 · 种下当前花种</small></div>
+        </div>
+        <div class="item" data-gesture="select">
+          <b>②</b>
+          <div><strong>三指伸出</strong><small>保持片刻 · 切换花种</small></div>
+        </div>
+        <div class="item" data-gesture="move">
+          <b>③</b>
+          <div><strong>拇指与食指捏合</strong><small>靠近花朵捏住 · 移动后松开</small></div>
+        </div>
+        <div class="item" data-gesture="pluck">
+          <b>④</b>
+          <div><strong>拇指与中指捏合</strong><small>指向花冠 · 采下一片花瓣</small></div>
+        </div>
+        <div class="item" data-gesture="wave">
+          <b>⑤</b>
+          <div><strong>摆动手掌</strong><small>微风拂过 · 花瓣起舞</small></div>
+        </div>
+        <div class="item" data-gesture="water">
+          <b>⑥</b>
+          <div><strong>张开双手</strong><small>保持片刻 · 浇灌花园</small></div>
+        </div>
+        <div class="item" data-gesture="bee">
+          <b>⑦</b>
+          <div><strong>伸出拇指与小指</strong><small>召唤蜜蜂 · 环绕花园</small></div>
+        </div>
+        <div class="item" data-gesture="victory">
+          <b>⑧</b>
+          <div><strong>V 手势</strong><small>切换昼夜 · 松开后可再触发</small></div>
+        </div>
+        <div class="item" data-gesture="pause">
+          <b>⑨</b>
+          <div><strong>握拳保持片刻</strong><small>暂停 / 恢复花朵摇曳</small></div>
+        </div>
+        <div class="item" data-gesture="bloom">
+          <b>⑩</b>
+          <div><strong>双手食指指尖相碰</strong><small>唤醒花园 · 花朵缓缓舒展</small></div>
+        </div>
+        <div class="status" id="status">未开启摄像头也可点击土地种花、拖动花朵，双击花冠采瓣。</div>
+      </aside>
+      <div class="modal" id="modal"><button id="allow">允许摄像头</button></div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      // 洒水交互：点按钮就下雨，花儿喝饱水会长大一点
+      document.getElementById("waterBtn").addEventListener("click", function () {
+        if (typeof waterDrops === "function") waterDrops();
+        if (typeof showGesture === "function") showGesture("water", "正在洒水 · 花儿喝饱了");
+        document.querySelectorAll(".plant").forEach(function (plant) {
+          plant.animate(
+            [{ transform: "scale(1)" }, { transform: "scale(1.08)" }, { transform: "scale(1)" }],
+            { duration: 1200, easing: "ease-out" },
+          );
+        });
+      });
+    </script>
+  </body>
+</html>
